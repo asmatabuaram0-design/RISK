@@ -1,0 +1,24 @@
+{
+  "name": "Risk - Free HTTP Interceptor & Mocking Tool for Web & Mobile Apps",
+  "short_name": "Risk",
+  "description": "Free HTTP interceptor, API client and mock server. Unlimited rules, mocks and collections.",
+  "id": "/",
+  "start_url": "/rules",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f0f0d",
+  "theme_color": "#0f0f0d",
+  "categories": ["developer", "productivity", "utilities"],
+  "icons": [
+    { "src": "/favicon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "HTTP Rules", "url": "/rules" },
+    { "name": "Mock Server", "url": "/mocks" },
+    { "name": "API Client", "url": "/api-client" }
+  ]
+}

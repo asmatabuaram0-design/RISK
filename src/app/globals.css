@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ─────────────────────────────────────────────────────────────
+   Risk design tokens.
+   Identity: warm graphite surfaces + one hazard-yellow accent.
+   Yellow is only ever a FILL (with dark ink on top) or, as text,
+   swapped for a dark amber in light mode so it stays readable.
+   ───────────────────────────────────────────────────────────── */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f0f0d;
+  --surface: #171715;
+  --raised: #20201d;
+  --line: #2c2c28;
+  --line-strong: #45453f;
+  --ink: #f3f2ec;
+  --ink-2: #b9b7ac;
+  --ink-3: #8b897f;
+  --accent: #ffd60a;
+  --accent-hover: #ffe24d;
+  --accent-ink: #15150f;
+  --accent-text: #ffd60a;
+  --accent-soft: #2b270f;
+  --ok: #4ade80;
+  --ok-soft: #12291b;
+  --warn: #fb923c;
+  --warn-soft: #2e1c0e;
+  --err: #f87171;
+  --err-soft: #311616;
+  --info: #7cb4ff;
+  --info-soft: #14233b;
+  --violet: #b9a3ff;
+  --violet-soft: #221c3a;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f4ef;
+  --surface: #ffffff;
+  --raised: #efede6;
+  --line: #e0ddd2;
+  --line-strong: #bdb9ab;
+  --ink: #17170f;
+  --ink-2: #4f4d44;
+  --ink-3: #6c6a60;
+  --accent: #ffd60a;
+  --accent-hover: #f2c900;
+  --accent-ink: #15150f;
+  --accent-text: #6f5600;
+  --accent-soft: #fff4b8;
+  --ok: #15703a;
+  --ok-soft: #dff3e5;
+  --warn: #a8500a;
+  --warn-soft: #fbe9d7;
+  --err: #b42318;
+  --err-soft: #fbe3e0;
+  --info: #1d55c4;
+  --info-soft: #e1ebfc;
+  --violet: #5b3fc4;
+  --violet-soft: #ebe6fb;
+  --shadow: 0 12px 32px rgba(23, 23, 15, 0.14);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-err: var(--err);
+  --color-err-soft: var(--err-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-violet: var(--violet);
+  --color-violet-soft: var(--violet-soft);
+  --font-sans: "Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --shadow-pop: var(--shadow);
+}
+
+html {
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* One consistent, clearly visible keyboard focus ring everywhere. */
+:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* iOS zooms the page when focusing inputs smaller than 16px. */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
+
+button,
+[role="button"],
+summary,
+label[for],
+select {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Hazard-tape motif: the one decorative flourish, used sparingly. */
+.hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--accent) 0 7px, var(--accent-ink) 7px 14px);
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* Thin scrollbars inside panels. */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* JSON syntax colours */
+.tok-key {
+  color: var(--accent-text);
+}
+.tok-str {
+  color: var(--ok);
+}
+.tok-num {
+  color: var(--warn);
+}
+.tok-bool {
+  color: var(--info);
+}
+.tok-null {
+  color: var(--ink-3);
+}
+
+@keyframes risk-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.fade-up {
+  animation: risk-fade-up 0.18s ease-out backwards;
+}
+
+@keyframes risk-row-in {
+  from {
+    background-color: var(--accent-soft);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.row-in {
+  animation: risk-row-in 1.2s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

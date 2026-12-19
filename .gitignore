@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.DS_Store
+# Source bundle generated for download; do not commit or deploy it.
+public/risk-source.zip
+.neon
